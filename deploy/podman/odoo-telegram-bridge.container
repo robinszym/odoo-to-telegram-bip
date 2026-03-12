@@ -1,0 +1,21 @@
+[Unit]
+Description=Odoo Telegram Bridge (Podman)
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=odoo-telegram-bridge
+Image=localhost/odoo-telegram-bridge:latest
+Pull=never
+EnvironmentFile=%h/.config/odoo-telegram-bridge/.env
+Volume=%h/.config/odoo-telegram-bridge/.odoo_telegram_users.json:/app/.odoo_telegram_users.json:Z
+Volume=%h/.config/odoo-telegram-bridge/.integration_state.json:/app/.integration_state.json:Z
+WorkingDir=/app
+AutoUpdate=registry
+
+[Service]
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

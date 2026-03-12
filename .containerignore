@@ -1,0 +1,11 @@
+.git
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.ipynb
+tests
+.env
+.odoo_telegram_users.json
+.integration_state.json
